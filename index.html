@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>  هدية عيد الحب مراء💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* ===== الصفحة الأولى ===== */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 1;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* الصفحة الأولى - الترحيب */
+        #page1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+
+        #page1 h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: bounce 2s infinite;
+        }
+
+        #page1 p {
+            font-size: 1.5rem;
+            color: #ffe5ec;
+            margin-bottom: 40px;
+        }
+
+        /* الإيموجيات الساقطة */
+        .emoji {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* الزر */
+        .btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== الصفحة الثانية - الظرف ===== */
+        #page2 {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            animation: envelope-shake 2s infinite;
+        }
+
+        @keyframes envelope-shake {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-10px) rotate(-1deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-10px) rotate(1deg);
+            }
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e72 100%);
+            border: 3px solid #c92a2a;
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #ff5252 0%, #ff6b6b 100%);
+            top: 0;
+            border-bottom: 3px solid #c92a2a;
+            transform-origin: top;
+            transition: all 0.6s ease;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            width: 80%;
+        }
+
+        .envelope-heart {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+        }
+
+        /* ===== الصفحة الثالثة - الرسالة ===== */
+        #page3 {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .paper-container {
+            width: 500px;
+            max-width: 90%;
+            max-height: 70vh;
+            background: linear-gradient(135deg, #fffacd 0%, #fff8dc 100%);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: paper-flip 0.8s ease-out;
+            border: 2px solid #daa520;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @keyframes paper-flip {
+            from {
+                transform: rotateY(90deg);
+                opacity: 0;
+            }
+            to {
+                transform: rotateY(0);
+                opacity: 1;
+            }
+        }
+
+        .paper-container::before {
+            content: "💌";
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+        }
+
+        #message {
+            font-size: 1.3rem;
+            color: #333;
+            line-height: 1.8;
+            text-align: center;
+            margin: 20px 0;
+            min-height: 100px;
+            font-style: italic;
+            overflow-y: auto;
+            max-height: 300px;
+            padding-right: 10px;
+        }
+
+        /* تنسيق شريط التمرير */
+        #message::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #message::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        #message::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+        }
+
+        #message::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        }
+
+        .paper-signature {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* ===== الصفحة الرابعة - الكود ===== */
+        #page4 {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .code-display {
+            width: 100%;
+            max-width: 800px;
+            background: #0f0f0f;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            border-radius: 5px;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+
+        .code-display h3 {
+            color: #00ffff;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .file-list {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 3px;
+            margin-top: 20px;
+        }
+
+        .file-item {
+            color: #ffff00;
+            padding: 5px 0;
+            border-left: 2px solid #00ff00;
+            padding-left: 10px;
+            margin: 5px 0;
+        }
+
+        /* ===== الصفحة الخامسة - تأثير النهاية ===== */
+        #page5 {
+            background: radial-gradient(circle, #ff69b4 0%, #ff1493 100%);
+            text-align: center;
+        }
+
+        #page5 h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 30px;
+            animation: pulse 1s infinite;
+        }
+
+        #page5 .hearts {
+            font-size: 4rem;
+            animation: float 3s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        /* ===== Navigation ===== */
+        .nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 600px) {
+            #page1 h1 {
+                font-size: 2rem;
+            }
+            .paper-container {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الصفحة الأولى -->
+        <div id="page1" class="page active">
+            <h1>💕 My Princess   💕</h1>
+            <p> اضغطي هنا يا اعظم مراء عرفها الكون</p>
+            <button class="btn" onclick="goToPage(2)"> Click here Princess </button>
+        </div>
+
+        <!-- الصفحة الثانية - الظرف -->
+        <div id="page2" class="page">
+            <h2 style="position: absolute; top: 30px; color: #c92a2a; font-size: 2rem;">اضغطي على الظرف 💌</h2>
+            <div class="envelope-container">
+                <div class="envelope" onclick="openEnvelope()">
+                    <div class="envelope-body">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-heart">💌</div>
+                        <div class="envelope-text">اضغطي عليّ ضرف</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة الثالثة - الرسالة -->
+        <div id="page3" class="page">
+            <div class="paper-container">
+                <div id="message">
+                في يوم المرأة العالمي، لا أجد امرأة تستحق الاحتفاء سوى التي جعلت حياتي عيداً بوجودها، فأنتِ يا دعاء لستِ مجرد امرأة بل قصيدة حب كتبها القدر وخصّني بقراءتها، أنتِ النور الذي يضيء عتمة أيامي والشمس التي لا تغيب عن سمائي أبدًا. إن حبكِ لي هو أعظم إنجازاتي وبقاؤكِ بجانبي هو أكبر انتصاراتي في هذه الحياة، فلم أعرف قبلكِ معنى أن يكون الشخص هو الوطن والملاذ والسكينة، أنتِ أعظم امرأة عرفها الكون ليس بعينيّ فقط بل بجمال روحكِ الذي يطغى على كل شيء. في عينيكِ أرى تاريخاً من الحنان وفي صوتكِ أسمع موسيقى تطمئن قلبي القلق، أحبكِ لأنكِ جعلتني نسخة أفضل من نفسي ولأنكِ آمنتِ بي حين شكك الجميع، فلا توجد امرأة أخرى تستطيع أن تملأ الفراغ الذي تتركه غيبتكِ دقيقة واحدة. أنتِ يا دعاء اختصار لكل معاني الأنوثة والشموخ والطيبة التي خُلقت في هذا العالم، وحبكِ لي لم يكن يوماً عادياً بل كان طوق نجاة انتشلني من ضياع الأيام، فكلما نظرتُ إليكِ أدركتُ أن الله قد أنعم عليّ بمعجزة تسير على الأرض. في هذا اليوم أقول للكون: اهدأ قليلاً فملكتي دعاء هي من تستحق التتويج، أنتِ القوية التي لا تنكسر والرقيقة التي تذيب قسوة العالم بابتسامة واحدة، لم أرَ في حياتي عطاءً يشبه عطاءكِ ولا حباً يتسع لكل عيوبي مثل حبكِ. أنتِ التي جعلتِ للحب معنى وللحياة لوناً وللمستقبل هدفاً واضحاً، فلا توجد كلمات في قواميس اللغة تفي بوصف شموخكِ وعظمة قلبكِ، أنتِ الاستثناء الوحيد في عالم مليء بالتشابه والنسخة الفريدة التي لا تتكرر. أحب طريقتكِ في احتوائي وكأنني طفلكِ الوحيد ورجلكِ القوي في آن واحد، وفي حضوركِ تصمت كل النساء وتتجه الأنظار لجمالٍ ينبع من عمق الروح، أنتِ سندي حين تميل الأيام وفرحي حين يطرق الحزن بابي، ولا أبالغ إن قلت إنكِ أثمن ما يملكه هذا الكوكب من نبلٍ وإحساس. حبكِ لي هو الدفء الذي يحميني من صقيع الخيبات، وامرأة مثلكِ يا دعاء تجعلني أؤمن أن الجنة لها انعكاس على الأرض في ملامحكِ، أنتِ لستِ نصف المجتمع بل أنتِ المجتمع كله في نظري وأنتِ الكون باختصار. لا تغيبين عن بالي لحظة وكأنكِ النفس الذي يتردد في صدري دون استئذان، كل عام وأنتِ سيدة قلبي وأيقونة عمري والوحيدة التي تملك مفاتيح سعادتي، فحبكِ لي علمني أن الحب فعل وتضحية وبقاء. أنتِ التي تزرعين الورد في طريقي حتى وإن كنتِ أنتِ من تتألمين، ولم تكوني يوماً امرأة عادية بل كنتِ دائماً مدرسة في الوفاء والإخلاص، يمر يوم المرأة والناس يتحدثون عن الإنجازات وأنا إنجازي الوحيد هو قلبكِ. أعظم امرأة عرفها التاريخ هي أنتِ التي استطعتِ أن تروضي وحشيتي بحنانكِ، لا أرى غيركِ ولا أريد سواكِ فأنتِ الاكتفاء الذاتي الذي يغنيني عن الجميع، أنتِ بوصلتي حين أتوه ومرساتي حين تشتد بي أمواج الحياة. أحب خصالكِ وهدوءكِ وغيرتكِ وحتى عتابكِ الذي يشبه العناق، بداخللكِ قلب يسع العالم وبداخل قلبي حب لكِ يفوق سعة الكون، أنتِ العطر الذي يفوح في أيامي واللحن الذي لا يمل منه قلبي أبداً. كل امرأة لها جمالها لكنكِ يا دعاء لكِ "الجمال" نفسه، شكراً لأنكِ اخترتِني من بين الزحام وشكراً لأنكِ ما زلتِ تحبينني بهذا الصدق، أنتِ العيد لكل الأيام ولستِ بحاجة ليوم واحد ليحتفل الناس بكِ. عظمتكِ تكمن في بساطتكِ وقوتكِ تكمن في حنانكِ الذي لا ينضب، أحبكِ في كل ثانية تمر وأقدركِ في كل موقف تثبتين فيه أنكِ الاستثناء، فلا توجد امرأة تستحق أن تُلقب بالـ "عظيمة" أكثر منكِ يا ملهمتي. حبكِ لي هو الوقود الذي يجعلني أواجه صعاب الحياة برأس مرفوع، أنتِ لستِ فقط حبيبتي أنتِ صديقتي وأختي وأمي وكل ناسي، وفي هذا اليوم أجدد لكِ العهد بأن أظل لكِ المحب والمخلص والسند، طبتِ وطابت أيامكِ يا دعاء يا من جعلتِ لعمري قيمة ومعنى بوجودكِ فيه، فالعالم من دونكِ باهت وبارد وخالٍ من أي معنى للجمال، أنتِ المرأة التي انحنى لها قلبي احتراماً وحباً قبل أن ينحني لها قلمي، باختصار.. أنتِ المعجزة التي لا تحدث في العمر إلا مرة واحدة ولن تتكرر
+                   
+                    
+                </div>
+                <div class="paper-signature">
+                    ❤️ مع أطيب الحب محمد❤️
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة الرابعة - الكود -->
+        <div id="page4" class="page">
+            <div class="code-display">
+                <h3>💻 كود الحب البرمجي 💻</h3>
+                <pre>
+// حب مبرمج بحب حقيقي
+const myLove = {
+    name: "أميرتي",
+    feelings: "لا تُحد",
+    commitment: "أبدي",
+    heartRate: "يتسارع عند رؤيتك"
+};
+
+function expressLove() {
+    return console.log("أحبك ❤️");
+}
+
+while (true) {
+    expressLove();
+    // سيحب (الحب الأبدي)
+}
+                </pre>
+                <div class="file-list">
+                    <h3 style="color: #ffff00;">الملفات المستخدمة:</h3>
+                    <div class="file-item">📄 index.html - الهيكل الأساسي</div>
+                    <div class="file-item">🎨 style.css - التصميم والألوان</div>
+                    <div class="file-item">⚙️ script.js - التفاعلات والحركات</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة الخامسة - النهاية -->
+        <div id="page5" class="page">
+            <h1>أنتِ حبي الأول والأخير 💕</h1>
+            <div class="hearts">❤️ 💘 ❤️</div>
+            <p style="font-size: 1.3rem; color: white; margin-top: 40px; font-weight: bold;">
+                عيد حب سعيد لأعظم فتاة في العالم 💝
+            </p>
+            <button class="btn" onclick="goToPage(1)" style="margin-top: 40px;">العودة للبداية</button>
+        </div>
+    </div>
+
+    <script>
+        // إنشاء الإيموجيات الساقطة
+        function createFallingEmojis() {
+            const emojis = ['❤️', '💘', '💕', '💖', '💗', '💓', '💝', '🌹'];
+            
+            for (let i = 0; i < 30; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                emoji.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                document.body.appendChild(emoji);
+
+                // إزالة الإيموجي بعد انتهاء الحركة
+                setTimeout(() => emoji.remove(), (Math.random() * 3 + 4) * 1000);
+            }
+        }
+
+        // إنشاء إيموجيات جديدة كل فترة
+        setInterval(createFallingEmojis, 3000);
+        createFallingEmojis();
+
+        // التنقل بين الصفحات
+        function goToPage(pageNumber) {
+            // إزالة active من جميع الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // إضافة active للصفحة المختارة
+            document.getElementById('page' + pageNumber).classList.add('active');
+
+            // إذا كانت الصفحة الأولى، أعد تشغيل الإيموجيات
+            if (pageNumber === 1) {
+                createFallingEmojis();
+            }
+        }
+
+        // فتح الظرف
+        function openEnvelope() {
+            const envelope = document.querySelector('.envelope');
+            envelope.classList.toggle('open');
+
+            if (envelope.classList.contains('open')) {
+                setTimeout(() => {
+                    goToPage(3);
+                }, 600);
+            }
+        }
+
+        // إضافة تأثير صوتي عند النقر (اختياري)
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.btn') || e.target.closest('.envelope')) {
+                // يمكن إضافة صوت هنا
+                console.log('💕 تم الضغط!');
+            }
+        });
+    </script>
+</body>
+</html>
